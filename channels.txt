@@ -1,0 +1,11 @@
+# Har qatorga bitta OCHIQ Telegram kanal nomi (@ bilan yoki @ siz).
+# Tekshirish: brauzerda https://t.me/s/KANAL_NOMI ochilsa, kanal ishlaydi.
+# Yangi kanal qo'shish uchun shu faylga yangi qator yozing.
+Ish_Toshkent
+Buxgalteriyaishorinlari
+uzumteam
+uzdev_jobs
+autcareer
+internshipandcareer
+Toshkent_ish_rasmiy
+# yana_kanal_nomi
