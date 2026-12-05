@@ -1,0 +1,40 @@
+name: Vakansiya digest
+
+on:
+  schedule:
+    - cron: "45 4,10,16 * * *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "Necha soat orqaga qidirilsin (24, 48, 72)"
+        default: "30"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python job_digest.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          HH_TOKEN: ${{ secrets.HH_TOKEN }}
+          LOOKBACK_HOURS: ${{ github.event.inputs.hours || '30' }}
+      - name: Saqlash
+        run: |
+          git config user.name "digest-bot"
+          git config user.email "digest-bot@users.noreply.github.com"
+          git add seen.json
+          git diff --staged --quiet || (git commit -m "seen yangilandi" && git push)
